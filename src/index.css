@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kp-red: #ba3237;
+  --color-kp-red-dark: #932428;
+  --color-kp-green: #37997b;
+  --color-kp-green-dark: #28775f;
+  --color-kp-pink: #deb9d8;
+  --color-kp-pink-soft: #f5e6f3;
+  --color-kp-purple: #847ec4;
+  --color-kp-purple-dark: #635da6;
+  --color-kp-yellow: #f9f653;
+  --color-kp-yellow-soft: #fdfba4;
+  --color-kp-blue: #537cb0;
+  --color-kp-blue-sky: #7ea8d8;
+  --color-kp-blue-ice: #d9ecff;
+  --color-kp-ink: #2a2452;
+  --color-kp-cream: #fbfaff;
+  --color-kp-twilight: #1e193d;
+
+  --font-display: "Fredoka", "Times New Roman", serif;
+  --font-body: "Times New Roman", "PT Serif", Times, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    font-style: normal;
+    color: var(--color-kp-ink);
+    background-color: #537cb0;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-style: normal;
+  }
+}
+
+/* Y2K glossy flat outer sky canvas */
+.kp-outer-bg {
+  background-color: #537cb0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 32px,
+      transparent 32px,
+      transparent 64px
+    ),
+    radial-gradient(circle at 12% 14%, rgba(222, 185, 216, 0.48), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(249, 246, 83, 0.28), transparent 36%),
+    radial-gradient(circle at 75% 88%, rgba(55, 153, 123, 0.25), transparent 40%),
+    linear-gradient(180deg, #4b74aa 0%, #6d99cc 52%, #9bc2e8 100%);
+}
+
+/* Main window inner sky gradient */
+.kp-sky-canvas {
+  background-color: #5b87be;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 50% 8%, rgba(217, 236, 255, 0.65) 0%, transparent 72%),
+    radial-gradient(ellipse 48% 36% at 14% 40%, rgba(132, 126, 196, 0.32) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 34% at 88% 58%, rgba(222, 185, 216, 0.4) 0%, transparent 70%),
+    linear-gradient(180deg, #537cb0 0%, #74a0d0 48%, #9cc4eb 100%);
+}
+
+/* Subtle Y2K halftone dot texture */
+.kp-dots-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+}
+
+/* Flat art clean display title — zero thick cartoon ink stroke */
+.kp-title-flat {
+  color: #f9f653;
+  text-shadow: 0 4px 16px rgba(42, 36, 82, 0.28), 0 2px 0 rgba(99, 93, 166, 0.65);
+}
+
+.kp-title-flat-sm {
+  color: #f9f653;
+  text-shadow: 0 2px 8px rgba(42, 36, 82, 0.24);
+}
+
+.kp-title-flat-dark {
+  color: #564fa0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Flat Y2K cards — soft elevation & delicate inner shine, NO heavy lineart */
+.kp-window {
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 24px 60px rgba(34, 28, 72, 0.28),
+    0 4px 16px rgba(34, 28, 72, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.kp-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 12px 28px rgba(42, 36, 82, 0.12),
+    0 2px 6px rgba(42, 36, 82, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.kp-btn {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 5px 14px rgba(42, 36, 82, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 150ms ease;
+}
+
+.kp-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 9px 20px rgba(42, 36, 82, 0.18),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.8);
+  filter: brightness(1.02);
+}
+
+.kp-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(42, 36, 82, 0.14);
+}
+
+.kp-btn:focus-visible {
+  outline: 2.5px solid #f9f653;
+  outline-offset: 2px;
+}
+
+/* Soft Y2K gingham ribbon strip */
+.kp-gingham-strip {
+  background-color: #f6e7f4;
+  background-image:
+    linear-gradient(90deg, rgba(132, 126, 196, 0.14) 50%, transparent 50%),
+    linear-gradient(rgba(222, 185, 216, 0.36) 50%, transparent 50%);
+  background-size: 18px 18px;
+}
+
+/* Airy Y2K grid paper */
+.kp-grid-paper {
+  background-color: #fbfaff;
+  background-image:
+    linear-gradient(rgba(132, 126, 196, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(132, 126, 196, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glossy Y2K button sheen for hero oval */
+.kp-gloss {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.04) 46%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+}
+
+/* Motion keyframes — compositor-only transform/opacity */
+@keyframes kpFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(6deg);
+  }
+}
+
+@keyframes kpTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes kpSnowDrift {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(38px, 112vh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kpFlyStar {
+  0% {
+    transform: translate3d(-12vw, 18vh, 0) scale(0.55) rotate(-18deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(48vw, -6vh, 0) scale(1.05) rotate(12deg);
+    opacity: 0.98;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(118vw, -22vh, 0) scale(0.7) rotate(36deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kpShootStar {
+  0% {
+    transform: translate3d(110vw, -10%, 0) rotate(-32deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  38% {
+    opacity: 0.9;
+  }
+  48%,
+  100% {
+    transform: translate3d(-25vw, 95%, 0) rotate(-32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes kpSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kpShimmerBar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.kp-float {
+  animation: kpFloatSlow 4.6s ease-in-out infinite;
+}
+
+.kp-twinkle {
+  animation: kpTwinkle 2.4s ease-in-out infinite;
+}
+
+.kp-snow-fall {
+  animation: kpSnowDrift linear infinite;
+}
+
+.kp-fly-star {
+  animation: kpFlyStar linear infinite;
+}
+
+.kp-shoot-star {
+  animation: kpShootStar ease-in-out infinite;
+}
+
+.kp-spin-slow {
+  animation: kpSpinSlow 9s linear infinite;
+}
+
+.kp-loader-fill {
+  transform-origin: left center;
+  animation: kpShimmerBar 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-float,
+  .kp-twinkle,
+  .kp-snow-fall,
+  .kp-fly-star,
+  .kp-shoot-star,
+  .kp-spin-slow,
+  .kp-loader-fill {
+    animation: none !important;
+  }
+  .kp-btn {
+    transition: none !important;
+  }
+}
+
+/* Sleek flat scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f5e6f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #847ec4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ba3237;
+}

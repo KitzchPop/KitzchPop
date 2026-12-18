@@ -1,0 +1,6 @@
+{
+  "name": "Kitzch Pop — Special Christmas Theme",
+  "description": "Whimsical cartoon magical Christmas universe for Kitzch Pop with team caretakers, member archive, custom fairy avatars, Flappy Fairy mini-game, and live leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
